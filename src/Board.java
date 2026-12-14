@@ -26,6 +26,18 @@ public class Board {
         //                 Do not just write this.tiles = tiles: the caller could change it later.
         // TODO (Step B2): while you copy, add up hamming and manhattan.
         //                 Skip the blank (0): it is not a tile.
+        n=tiles.length;
+        this.tiles = new int[n][n];
+        hamming=0;
+        for(int i = 0; i<tiles.length; i++) {
+            for(int j = 0; j<tiles[i].length;j++) {
+                if(tiles[i][j]!=0||tiles[i][j]!=i*3+j+1) {
+                    hamming++;
+                    manhattan+=Math.abs(i-((tiles[i][j]-j)/3))+Math.abs(j-((tiles[i][j]-3*i)));
+
+                }
+            }
+        }
     }
 
     /** n, then the n rows of tiles (0 for the blank). Example for a 3-by-3 board:

@@ -29,11 +29,15 @@ public class Board {
         n=tiles.length;
         this.tiles = new int[n][n];
         hamming=0;
-        for(int i = 0; i<tiles.length; i++) {
-            for(int j = 0; j<tiles[i].length;j++) {
-                if(tiles[i][j]!=0||tiles[i][j]!=i*3+j+1) {
-                    hamming++;
-                    manhattan+=Math.abs(i-((tiles[i][j]-j)/3))+Math.abs(j-((tiles[i][j]-3*i)));
+        manhattan=0;
+        for(int i = 0; i<n; i++) {
+            for(int j = 0; j<n;j++) {
+                int cc = (tiles[i][j]-1)%n;
+                int cr = (tiles[i][j]-1)/n;
+                this.tiles[i][j] = tiles[i][j];
+                if(tiles[i][j]!=0&&tiles[i][j]!=i*n+j+1) {
+                    hamming+=1;
+                    manhattan+=Math.abs(cr-i)+Math.abs(cc-j);
 
                 }
             }
@@ -50,22 +54,29 @@ public class Board {
     public String toString() {
         // TODO (Step B1): build the string with a StringBuilder.
         //                 Tip: String.format("%2d ", tile) lines the numbers up.
-        return "";
+        String str = Integer.toString(n) + "\n";
+        for(int i =0 ; i<n;i++) {
+            for(int j = 0; j<n; j++) {
+                str+=(tiles[i][j]+" ");
+            }
+            str+=("\n");
+        }
+        return str;
     }
 
     /** The board size n. */
     public int dimension() {
-        return 0;   // TODO (Step B1)
+        return n;   // TODO (Step B1)
     }
 
     /** Number of tiles out of place (the blank does not count). */
     public int hamming() {
-        return -1;  // TODO (Step B2): return the value you calculated in the constructor
+        return hamming;  // TODO (Step B2): return the value you calculated in the constructor
     }
 
     /** Sum, over all tiles, of the rows + columns each tile is away from its goal spot. */
     public int manhattan() {
-        return -1;  // TODO (Step B2): return the value you calculated in the constructor
+        return manhattan;  // TODO (Step B2): return the value you calculated in the constructor
     }
 
     /** Is this the goal board? */

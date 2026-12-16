@@ -17,7 +17,7 @@ public class Board {
     private int n;           // the board is n-by-n
     private int hamming;     // Step B2: calculate once in the constructor, then return it
     private int manhattan;   // Step B2: calculate once in the constructor, then return it
-
+    private int count=1;
     /**
      * Build a board from an n-by-n array, where tiles[row][col] is the tile at (row, col).
      */
@@ -81,8 +81,9 @@ public class Board {
 
     /** Is this the goal board? */
     public boolean isGoal() {
-        return false;   // TODO (Step B3). Hint: which distance is 0 exactly at the goal?
+        return hamming==0;
     }
+
 
     /** Same size and the same tile in every position? */
     @Override
